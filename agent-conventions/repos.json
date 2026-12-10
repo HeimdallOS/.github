@@ -1,0 +1,4 @@
+{
+  "heimdall": {"branch": "main", "overlays": ["go", "dockerfile"]},
+  "discovery-service": {"branch": "main", "overlays": ["go", "dockerfile"]}
+}
