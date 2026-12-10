@@ -42,6 +42,28 @@ File issues in `HeimdallOS/heimdall`, whichever repository the change lands in.
 
 Code comments, error messages, commit messages, pull requests and documentation are in English. Use plain words, full sentences and no emoji. An error message says what failed, with which object, and what the user can do about it.
 
+Documentation, release notes and posts follow the style guide at https://github.com/tym83/agent-proof/blob/main/style/english.md: load it before writing and run its chapter 10 checklist before opening the pull request.
+
+## Documentation is shown, not described
+
+- Every page that tells a user to do something was run on a real HeimdallOS cluster before it was written. Commands and their output are copied from that run, not reconstructed from code or comments.
+- Terminal steps come with a recording (`asciinema rec`, converted with `agg` where a GIF is needed); anything visual comes with a screenshot. Recordings and screenshots come from the scenario runs in CI, so they are refreshed with every release.
+- Every command in the documentation runs in CI against a test cluster. A command that no longer works fails the documentation build.
+- Reference pages (configuration fields, API, command-line flags) are generated from the code; they complement the guides and never replace them.
+- Never copy or paraphrase the Talos documentation in `siderolabs/docs`: it has no license. Write from our own runs.
+
+## Code that is pleasant to read
+
+Code is written for the next person who reads it, and review checks that before anything else.
+
+- Small functions with one job and names that say what they do. A reader understands a function without scrolling.
+- Comments explain why, not what. A comment that repeats the code is deleted.
+- Errors carry context (`fmt.Errorf("reading volume %q: %w", name, err)`), never only the raw error.
+- No dead code, no commented-out code, no TODO without an issue number.
+- Tests read as a specification: table-driven where there are several cases, with names that describe the behaviour.
+- Before a pull request is marked ready, review it as its maintainer would, with the `maintainer`, `ux` and `security` roles of agent-proof (https://github.com/tym83/agent-proof). Fix what they find or explain in the pull request why not.
+- Reviewers block on readability as they block on bugs.
+
 ## Things that will trip you up
 
 - Heavy builds and tests do not run on a laptop. Use the CI runner or a pod in the test cluster; the `skills` repository has the procedures.
