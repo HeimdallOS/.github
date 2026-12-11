@@ -71,6 +71,13 @@ Go code follows the code style in `heimdall` (https://github.com/HeimdallOS/heim
 - Before a pull request is marked ready, review it as its maintainer would, with the `maintainer`, `ux` and `security` roles of agent-proof (https://github.com/tym83/agent-proof). Fix what they find or explain in the pull request why not.
 - Reviewers block on readability as they block on bugs.
 
+## Review
+
+- Before you mark your own pull request ready, follow the `reviewing-a-pull-request` skill: explain every line, check that no other pull request addresses the same issue, attach the evidence the change needs, and prove that the new tests fail without the change.
+- When you review someone else's pull request, follow the `code-review` skill. Post one comment with findings, each with a severity and evidence. Never approve, request changes or merge, and never review a pull request that your own session wrote.
+- A change to the node API, the machine configuration, `talosctl` behaviour, boot, installation, upgrade or a security boundary starts with an accepted design document.
+- The review rules and the research behind them are in `docs/process/code-review.md` in `heimdall`; the code style is in `docs/process/code-style.md`.
+
 ## Things that will trip you up
 
 - Heavy builds and tests do not run on a laptop. Use the CI runner or a pod in the test cluster; the `running-e2e-on-runners` skill in the `skills` repository explains how.
