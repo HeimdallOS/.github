@@ -47,6 +47,7 @@ Documentation, release notes and posts follow the style guide at https://github.
 
 ## Documentation is shown, not described
 
+- Every change a user can notice ships with its documentation: a new feature, an improvement, a changed behaviour, a new flag or a new error message. Open the documentation pull request in `HeimdallOS/heimdallos.github.io` together with the code pull request and link them to each other. A change without its documentation is not finished and is not merged.
 - Every page that tells a user to do something was run on a real HeimdallOS cluster before it was written. Commands and their output are copied from that run, not reconstructed from code or comments.
 - Terminal steps come with a recording (`asciinema rec`, converted with `agg` where a GIF is needed); anything visual comes with a screenshot. Recordings and screenshots come from the scenario runs in CI, so they are refreshed with every release.
 - Every command in the documentation runs in CI against a test cluster. A command that no longer works fails the documentation build.
