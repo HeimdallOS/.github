@@ -9,6 +9,7 @@ HeimdallOS is a community fork of Talos Linux: an immutable operating system tha
 |---|---|
 | `heimdall` | The operating system, `talosctl` and the build. Also the issue tracker for the whole organization |
 | `discovery-service` | An open service that lets nodes of one cluster find each other |
+| `image-builder` | Builds custom boot images from image recipes, locally with the imager or as a service |
 | `heimdallos.github.io` | The website |
 | `.github` | The organization profile and these agent conventions |
 | `skills` | Procedures for agents, loaded by Claude Code as skills: design documents, config documents, controllers, integration tests, scenarios, end-to-end runs, documentation, triage, review and the Go code style |
