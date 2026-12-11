@@ -24,13 +24,24 @@ TAIL_HINT = ("\n<!-- Anything below this line belongs to this repository "
              "and is kept when the block above is regenerated. -->\n")
 
 
+SPDX_PREFIX = "<!-- SPDX-License-Identifier:"
+
+
+def source(path):
+    """Reads a source file without its SPDX comment, which stays out of AGENTS.md."""
+    lines = path.read_text().splitlines(keepends=True)
+    while lines and lines[0].startswith(SPDX_PREFIX):
+        lines.pop(0)
+    return "".join(lines).rstrip()
+
+
 def render(repo):
     repos = json.loads((HERE / "repos.json").read_text())
     if repo not in repos:
         sys.exit(f"{repo} is not listed in repos.json; add it there first")
-    parts = [(HERE / "base.md").read_text().rstrip()]
+    parts = [source(HERE / "base.md")]
     for overlay in repos[repo].get("overlays", []):
-        parts.append((HERE / "overlays" / f"{overlay}.md").read_text().rstrip())
+        parts.append(source(HERE / "overlays" / f"{overlay}.md"))
     return BEGIN + "\n\n".join(parts) + "\n\n" + END
 
 

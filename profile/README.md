@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <img src="https://heimdallos.github.io/brand/heimdallos-logo-light.svg" alt="HeimdallOS" width="360">
 
 

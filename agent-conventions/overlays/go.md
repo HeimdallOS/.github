@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 ## Go
 
 - Build and test through the `Makefile` targets where there are any. In `heimdall`, `go build ./...` alone misses generated files.

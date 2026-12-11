@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 ## Dockerfiles
 
 - Pin versions with a build argument, not inline.

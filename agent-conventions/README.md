@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 # Agent conventions
 
 Shared instructions for AI coding agents that work on HeimdallOS repositories. Each repository gets an `AGENTS.md` composed from these sources, so an agent knows how the repositories relate, how we commit and license code, and what usually goes wrong.
