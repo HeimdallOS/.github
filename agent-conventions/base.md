@@ -10,7 +10,7 @@ HeimdallOS is a community fork of Talos Linux: an immutable operating system tha
 | `discovery-service` | An open service that lets nodes of one cluster find each other |
 | `heimdallos.github.io` | The website |
 | `.github` | The organization profile and these agent conventions |
-| `skills` | Tested procedures for agents: driving QEMU, the CI runner, testing discovery |
+| `skills` | Procedures for agents, loaded by Claude Code as skills: design documents, config documents, controllers, integration tests, scenarios, end-to-end runs, documentation, triage and review |
 
 File issues in `HeimdallOS/heimdall`, whichever repository the change lands in.
 
@@ -66,6 +66,6 @@ Code is written for the next person who reads it, and review checks that before 
 
 ## Things that will trip you up
 
-- Heavy builds and tests do not run on a laptop. Use the CI runner or a pod in the test cluster; the `skills` repository has the procedures.
+- Heavy builds and tests do not run on a laptop. Use the CI runner or a pod in the test cluster; the `running-e2e-on-runners` skill in the `skills` repository explains how.
 - Workflows inherited from Talos expect Sidero's runners and are disabled. Our own workflows use `runs-on: [self-hosted, heimdall, kvm]` or GitHub-hosted runners.
 - Do not name new binaries, images or documents "Talos". Talos Linux is a trademark of Sidero Labs.
