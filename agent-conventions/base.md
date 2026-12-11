@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 # Working on HeimdallOS
 
 HeimdallOS is a community fork of Talos Linux: an immutable operating system that runs Kubernetes and is managed through an API. It keeps the Talos API and machine configuration format compatible, so a change must not break existing clusters, `talosctl` or machine configs.
