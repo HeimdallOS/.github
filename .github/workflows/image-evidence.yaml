@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright The HeimdallOS Authors.
+name: image-evidence
+"on":
+  pull_request:
+    paths: [actions/image-evidence/**, .github/workflows/image-evidence.yaml]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: bash -n actions/image-evidence/install.sh actions/image-evidence/collect.sh
+  probe:
+    if: github.event_name == 'workflow_dispatch'
+    needs: syntax
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: create temporary multi-platform image
+        id: image
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          actions/image-evidence/install.sh "${RUNNER_TEMP}/bin"
+          export PATH="${RUNNER_TEMP}/bin:${PATH}"
+          echo "${GH_TOKEN}" | crane auth login ghcr.io --username "${GITHUB_ACTOR}" --password-stdin
+          image="ghcr.io/heimdallos/w3-supply-chain-probe:v0.0.0-test.${GITHUB_RUN_ID}"
+          for arch in amd64 arm64; do
+            crane copy --platform "linux/${arch}" busybox:1.37.0 "${image}-${arch}"
+          done
+          crane index append --manifest "${image}-amd64" --manifest "${image}-arm64" --tag "${image}"
+          echo "image=${image}@$(crane digest "${image}")" >> "${GITHUB_OUTPUT}"
+      - uses: ./actions/image-evidence
+        with:
+          image: ${{ steps.image.outputs.image }}
+          output-directory: evidence
+      - name: save evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: image-evidence
+          path: evidence
+          retention-days: 7
+      - name: log out
+        if: always()
+        run: '"${RUNNER_TEMP}/bin/crane" auth logout ghcr.io'

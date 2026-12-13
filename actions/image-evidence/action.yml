@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright The HeimdallOS Authors.
+name: Image evidence
+description: Generate SPDX and CycloneDX for each image platform and verify keyless signatures and attestations.
+inputs:
+  image:
+    description: Published image pinned with @sha256
+    required: true
+  output-directory:
+    description: Directory for SBOM files and image inventory
+    required: true
+  sign:
+    description: Sign and attest the image with this workflow identity
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - name: install pinned tools
+      shell: bash
+      run: '"${GITHUB_ACTION_PATH}/install.sh" "${RUNNER_TEMP}/image-evidence-bin"'
+    - name: collect and verify image evidence
+      shell: bash
+      env:
+        EVIDENCE_IMAGE: ${{ inputs.image }}
+        EVIDENCE_OUTPUT: ${{ inputs.output-directory }}
+        EVIDENCE_SIGN: ${{ inputs.sign }}
+        EVIDENCE_IDENTITY: https://github.com/${{ github.workflow_ref }}
+      run: |
+        export PATH="${RUNNER_TEMP}/image-evidence-bin:${PATH}"
+        "${GITHUB_ACTION_PATH}/collect.sh"
