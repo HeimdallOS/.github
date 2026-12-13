@@ -46,6 +46,25 @@ jobs:
         with:
           image: ${{ steps.image.outputs.image }}
           output-directory: evidence
+      - name: record verification
+        env:
+          IMAGE: ${{ steps.image.outputs.image }}
+          IDENTITY: https://github.com/${{ github.workflow_ref }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends asciinema
+          export PATH="${RUNNER_TEMP}/bin:${PATH}"
+          cat > verify-recording.sh <<'SCRIPT'
+          set -euxo pipefail
+          cosign verify --certificate-identity "${IDENTITY}" --certificate-oidc-issuer https://token.actions.githubusercontent.com "${IMAGE}" > /dev/null
+          while IFS=$'\t' read -r subject platform name; do
+            cosign verify --certificate-identity "${IDENTITY}" --certificate-oidc-issuer https://token.actions.githubusercontent.com "${subject}" > /dev/null
+            for type in spdxjson cyclonedx; do
+              cosign verify-attestation --type "${type}" --certificate-identity "${IDENTITY}" --certificate-oidc-issuer https://token.actions.githubusercontent.com "${subject}" > /dev/null
+            done
+          done < evidence/platforms.tsv
+          SCRIPT
+          asciinema rec --return --overwrite -c 'bash verify-recording.sh' evidence/verify.cast
       - name: save evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
