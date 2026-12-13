@@ -36,7 +36,8 @@ while IFS=$'\t' read -r digest platform; do
   name="${repository##*/}-${platform//\//-}-${digest#sha256:}"
   syft scan "registry:${subject}" --platform "${platform}" \
     -o "spdx-json=${out}/${name}.spdx.json" \
-    -o "cyclonedx-json=${out}/${name}.cdx.json"
+    -o "cyclonedx-json=${out}/${name}.cdx.json" \
+    -o "syft-json=${out}/${name}.syft.json"
   printf '%s\t%s\t%s\n' "${subject}" "${platform}" "${name}" >> "${out}/platforms.tsv"
   if [[ "${sign}" == true ]]; then
     if [[ "${subject##*@}" != "${image##*@}" ]]; then

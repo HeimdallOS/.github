@@ -12,6 +12,9 @@ inputs:
   sign:
     description: Sign and attest the image with this workflow identity
     default: "true"
+  certificate-identity:
+    description: Exact signing workflow identity; set explicitly inside reusable workflows
+    default: ""
 runs:
   using: composite
   steps:
@@ -24,7 +27,7 @@ runs:
         EVIDENCE_IMAGE: ${{ inputs.image }}
         EVIDENCE_OUTPUT: ${{ inputs.output-directory }}
         EVIDENCE_SIGN: ${{ inputs.sign }}
-        EVIDENCE_IDENTITY: https://github.com/${{ github.workflow_ref }}
+        EVIDENCE_IDENTITY: ${{ inputs.certificate-identity || format('https://github.com/{0}', github.workflow_ref) }}
       run: |
         export PATH="${RUNNER_TEMP}/image-evidence-bin:${PATH}"
         "${GITHUB_ACTION_PATH}/collect.sh"

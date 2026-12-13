@@ -10,3 +10,5 @@ Use an amd64 Linux runner with jq and authenticated registry access. Grant the c
 Set `sign: 'false'` for local collection without registry mutations. This mode does not produce signature evidence. The action does not claim SLSA provenance or a passing vulnerability scan.
 
 The manual `image-evidence` workflow creates the temporary `w3-supply-chain-probe` package and tests amd64 and arm64 attestations. Delete its package versions after inspecting the saved evidence; no release or Git tag is created.
+
+Syft JSON is retained alongside SPDX and CycloneDX so Grype can recover the OCI product digest for scoped OpenVEX matching. SPDX conversion can lose that source context. The optional `certificate-identity` input selects the exact reusable signing workflow; it never widens the issuer or uses a regular expression.
