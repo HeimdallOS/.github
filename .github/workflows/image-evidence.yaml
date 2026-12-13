@@ -63,8 +63,10 @@ jobs:
               cosign verify-attestation --type "${type}" --certificate-identity "${IDENTITY}" --certificate-oidc-issuer https://token.actions.githubusercontent.com "${subject}" > /dev/null
             done
           done < evidence/platforms.tsv
+          echo verified > evidence/verification-result.txt
           SCRIPT
-          asciinema rec --return --overwrite -c 'bash verify-recording.sh' evidence/verify.cast
+          asciinema rec --overwrite -c 'bash verify-recording.sh' evidence/verify.cast
+          grep -qx verified evidence/verification-result.txt
       - name: save evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
