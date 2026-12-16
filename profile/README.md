@@ -9,4 +9,4 @@ We meet every Tuesday at 20:00 Almaty time (15:00 UTC) on [Google Meet](https://
 Subscribe to the [community calendar](https://heimdallos.github.io/meeting/) to see the meeting in your time zone.
 Everyone is welcome, and so are whole organizations.
 The [website](https://heimdallos.github.io) explains why we forked Talos and how to join, and the code lives in [HeimdallOS/heimdall](https://github.com/HeimdallOS/heimdall).
-To chat with the community, join the [Telegram group](https://t.me/heimdallOS).
+To chat with the community, join our [Slack workspace](https://heimdallos.github.io/slack/) or the [Telegram group](https://t.me/heimdallOS).
